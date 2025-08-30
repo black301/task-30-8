@@ -1,0 +1,16 @@
+# tasks file for webserver
+# tasks:
+- name: Install Nginx
+  apt:
+    name: nginx
+    state: present
+
+- name: Copy nginx configuration file
+  copy:
+    src: index.html
+    dest: /usr/share/nginx/html/
+  notify: Restart nginx
+
+- name: Debug app status
+  debug:
+    msg: "App {{ app_name }} is running on port {{ port }}"

@@ -1,0 +1,6 @@
+
+- name: session 30-8 task
+  hosts: all
+  become: true
+  roles:
+    - webserver
